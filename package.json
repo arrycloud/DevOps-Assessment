@@ -1,0 +1,23 @@
+{
+  "name": "devops-assessment",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "cypress run",
+    "lint:security": "eslint . -f json -o eslint-security-report.json || true",
+    "security:audit": "npm audit --json > npm-audit-report.json || true",
+    "security:retire": "retire --outputformat json --outputpath retire-report.json || true"
+  },
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "cypress": "^13.6.0",
+    "eslint": "^8.56.0",
+    "eslint-plugin-security": "^2.1.0",
+    "retire": "^4.4.2"
+  }
+}
